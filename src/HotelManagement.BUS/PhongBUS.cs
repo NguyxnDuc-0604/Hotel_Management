@@ -45,15 +45,22 @@ namespace HotelManagement.BUS
             return "";
         }
 
+        public string ValidateForAdd(PhongDto p)
+        {
+            p.SoPhong = (p.SoPhong ?? "").Trim();
+            p.GhiChu = string.IsNullOrWhiteSpace(p.GhiChu) ? null : p.GhiChu.Trim();
+            p.TrangThai = string.IsNullOrWhiteSpace(p.TrangThai) ? "TRONG" : p.TrangThai.Trim().ToUpperInvariant();
+            if (p.TrangThai is not ("TRONG" or "DA_DAT" or "DANG_THUE" or "BAO_TRI" or "NGUNG_HOAT_DONG"))
+                return "Trạng thái phòng không hợp lệ (TRONG, BAO_TRI, NGUNG_HOAT_DONG).";
+            return Validate(p);
+        }
+
         public string Add(PhongDto p)
         {
             if (AuthSession.ValidateActiveUser(VaiTroConstants.QUAN_LY) is string authErr)
                 return authErr;
 
-            p.SoPhong = p.SoPhong.Trim();
-            p.GhiChu = string.IsNullOrWhiteSpace(p.GhiChu) ? null : p.GhiChu.Trim();
-            p.TrangThai = string.IsNullOrWhiteSpace(p.TrangThai) ? "TRONG" : p.TrangThai;
-            string err = Validate(p);
+            string err = ValidateForAdd(p);
             if (err != "") return err;
 
             p.MaPhong = _dao.Insert(p);

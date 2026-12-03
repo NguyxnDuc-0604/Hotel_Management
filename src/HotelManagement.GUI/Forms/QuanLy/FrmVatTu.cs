@@ -34,6 +34,10 @@ namespace HotelManagement.GUI.Forms.QuanLy
             txtSearch.TextChanged += (_, _) => ShowData(_bus.Search(txtSearch.Text));
             lblCount = new Label { Text = "(0 vật tư)", AutoSize = true, Margin = new Padding(0, 4, 0, 0), ForeColor = UiTheme.MutedText };
             pnlTools.Controls.AddRange(new Control[] { txtSearch, lblCount });
+            ExcelImportCatalog.AttachImportExportButtons(
+                pnlTools, txtSearch, this, dgv, "VatTu", "DanhSach_VatTu",
+                () => ExcelImportCatalog.ForVatTu(_bus),
+                () => ShowData(_bus.Search(txtSearch.Text)));
             pnlTop.Controls.AddRange(new Control[] { lblTitle, pnlTools });
 
             dgv = new DataGridView { Dock = DockStyle.Fill, AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill };

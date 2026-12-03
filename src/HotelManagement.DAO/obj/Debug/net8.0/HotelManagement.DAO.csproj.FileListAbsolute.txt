@@ -13,3 +13,4 @@ d:\VS Code\C#\Hotel_Management\src\HotelManagement.DAO\obj\Debug\net8.0\HotelMan
 d:\VS Code\C#\Hotel_Management\src\HotelManagement.DAO\obj\Debug\net8.0\refint\HotelManagement.DAO.dll
 d:\VS Code\C#\Hotel_Management\src\HotelManagement.DAO\obj\Debug\net8.0\HotelManagement.DAO.pdb
 d:\VS Code\C#\Hotel_Management\src\HotelManagement.DAO\obj\Debug\net8.0\ref\HotelManagement.DAO.dll
+D:\VS Code\C#\Hotel_Management\src\HotelManagement.DAO\obj\Debug\net8.0\HotelManagement.DAO.sourcelink.json

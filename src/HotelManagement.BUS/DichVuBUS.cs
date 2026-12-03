@@ -33,14 +33,22 @@ namespace HotelManagement.BUS
             return "";
         }
 
+        public string ValidateForAdd(DichVuDto dv)
+        {
+            dv.TenDV = (dv.TenDV ?? "").Trim();
+            dv.DonViTinh = (dv.DonViTinh ?? "").Trim();
+            dv.LoaiDV = string.IsNullOrWhiteSpace(dv.LoaiDV) ? "DICH_VU" : dv.LoaiDV.Trim();
+            if (dv.LoaiDV is not ("DICH_VU" or "MINIBAR"))
+                return "Phân loại phải là DICH_VU hoặc MINIBAR.";
+            return Validate(dv);
+        }
+
         public string Add(DichVuDto dv)
         {
             if (AuthSession.ValidateActiveUser(VaiTroConstants.QUAN_LY) is string authErr)
                 return authErr;
 
-            dv.TenDV = dv.TenDV.Trim();
-            dv.DonViTinh = dv.DonViTinh.Trim();
-            string err = Validate(dv);
+            string err = ValidateForAdd(dv);
             if (err != "") return err;
 
             dv.MaDV = _dao.Insert(dv);

@@ -1,6 +1,7 @@
 using System.Collections;
 using HotelManagement.BUS;
 using HotelManagement.Dtos;
+using HotelManagement.GUI.Forms.Dialogs;
 using HotelManagement.GUI.Helper;
 
 namespace HotelManagement.GUI.Forms.Kho
@@ -95,9 +96,13 @@ namespace HotelManagement.GUI.Forms.Kho
 
             var pnlBot = new Panel { Dock = DockStyle.Bottom, Height = 64, BackColor = Color.White, Padding = new Padding(14) };
             lblTong = new Label { Text = "Tổng tiền phiếu nhập: 0 đ", Location = new Point(16, 19), AutoSize = true, Font = new Font("Segoe UI", 12F, FontStyle.Bold), ForeColor = Color.FromArgb(220, 53, 69) };
+            var btnImportExcel = MakeBtn("Nhập từ Excel", UiTheme.GoldButton, 625, 12, 175, 40);
+            btnImportExcel.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnImportExcel.Click += (_, _) => OnImportExcel();
             var btnLuu = MakeBtn("Lưu phiếu nhập", Color.FromArgb(16, 124, 65), 810, 12, 180, 40);
+            btnLuu.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             btnLuu.Click += (_, _) => OnLuu();
-            pnlBot.Controls.AddRange(new Control[] { lblTong, btnLuu });
+            pnlBot.Controls.AddRange(new Control[] { lblTong, btnImportExcel, btnLuu });
 
             Controls.Add(lv);
             Controls.Add(pnlBot);
@@ -200,6 +205,19 @@ namespace HotelManagement.GUI.Forms.Kho
             if (err != "") { MessageBox.Show(err, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning); return; }
             RefreshCart();
             numSL.Value = 1;
+        }
+
+        private void OnImportExcel()
+        {
+            if (_maNCC == null)
+            {
+                MessageBox.Show("Hãy chọn nhà cung cấp trước khi nhập danh sách vật tư từ Excel.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            using var dlg = new FrmImportExcel(ExcelImportCatalog.ForPhieuNhap(_bus, _maNCC.Value, txtTenNCC.Text, _gio));
+            if (dlg.ShowDialog(this) == DialogResult.OK && dlg.ImportedCount > 0)
+                RefreshCart();
         }
 
         private void OnXoaDong()

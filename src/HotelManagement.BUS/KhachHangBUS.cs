@@ -59,13 +59,18 @@ namespace HotelManagement.BUS
             k.DiaChi = string.IsNullOrWhiteSpace(k.DiaChi) ? null : k.DiaChi.Trim();
         }
 
+        public string ValidateForAdd(KhachHangDto k)
+        {
+            Clean(k);
+            return Validate(k);
+        }
+
         public string Add(KhachHangDto k)
         {
             if (AuthSession.ValidateActiveUser(VaiTroConstants.QUAN_LY, VaiTroConstants.LE_TAN) is string authErr)
                 return authErr;
 
-            Clean(k);
-            string err = Validate(k);
+            string err = ValidateForAdd(k);
             if (err != "") return err;
 
             k.MaKH = _dao.Insert(k);

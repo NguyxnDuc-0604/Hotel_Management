@@ -53,13 +53,24 @@ namespace HotelManagement.BUS
             nv.DiaChi = string.IsNullOrWhiteSpace(nv.DiaChi) ? null : nv.DiaChi.Trim();
         }
 
+        public string ValidateForAdd(NhanVienDto nv, string rawPassword)
+        {
+            Clean(nv);
+            nv.GioiTinh = string.IsNullOrWhiteSpace(nv.GioiTinh) ? "KHONG_CONG_BO" : nv.GioiTinh.Trim().ToUpperInvariant();
+            if (nv.GioiTinh is not ("NAM" or "NU" or "KHONG_CONG_BO"))
+                return "Giới tính phải là NAM, NU hoặc KHONG_CONG_BO.";
+            nv.VaiTro = string.IsNullOrWhiteSpace(nv.VaiTro) ? VaiTroConstants.LE_TAN : nv.VaiTro.Trim().ToUpperInvariant();
+            if (nv.VaiTro is not (VaiTroConstants.ADMIN or VaiTroConstants.QUAN_LY or VaiTroConstants.LE_TAN or VaiTroConstants.NHAN_VIEN_KHO))
+                return "Vai trò không hợp lệ (ADMIN, QUAN_LY, LE_TAN, NHAN_VIEN_KHO).";
+            return Validate(nv, rawPassword, isAdd: true);
+        }
+
         public string Add(NhanVienDto nv, string rawPassword)
         {
             if (AuthSession.ValidateActiveUser(VaiTroConstants.ADMIN) is string authErr)
                 return authErr;
 
-            Clean(nv);
-            string err = Validate(nv, rawPassword, isAdd: true);
+            string err = ValidateForAdd(nv, rawPassword);
             if (err != "") return err;
 
             string hash = PasswordHelper.HashPassword(rawPassword);

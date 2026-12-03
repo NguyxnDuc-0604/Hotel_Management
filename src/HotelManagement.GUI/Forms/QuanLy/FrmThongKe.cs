@@ -1,3 +1,4 @@
+using System.Data;
 using HotelManagement.BUS;
 using HotelManagement.Dtos;
 using HotelManagement.GUI.Helper;
@@ -11,10 +12,16 @@ namespace HotelManagement.GUI.Forms.QuanLy
 
         private TabControl tabMain = null!;
         private TabPage tabThuChi = null!, tabNV = null!, tabKH = null!, tabPDV = null!;
+        private TabPage? tabImport;
         private ComboBox cboKieu = null!, cboNam1 = null!, cboNamNV = null!, cboNamKH = null!, cboNamPDV = null!;
+        private ComboBox? cboImportSheet;
         private DateTimePicker dtTu = null!, dtDen = null!;
         private Label lblTu = null!, lblDen = null!, lblNam1 = null!, lblThu = null!, lblChi = null!, lblLoiNhuan = null!;
+        private Label? lblImportTitle, lblImportSub;
         private DataGridView dgvThuChi = null!, dgvNV = null!, dgvKH = null!, dgvPDV = null!;
+        private DataGridView? dgvImport;
+        private ExcelWorkbookData? _importedWorkbook;
+        private string _importedFileName = string.Empty;
 
         public FrmThongKe()
         {
@@ -32,13 +39,16 @@ namespace HotelManagement.GUI.Forms.QuanLy
             var pnlTop = new Panel { Dock = DockStyle.Top, Height = 58, BackColor = Color.White, Padding = new Padding(14, 12, 14, 10) };
             var lblTitle = UiTheme.CreatePageTitle("BÁO CÁO & THỐNG KÊ KHÁCH SẠN", 14, 15);
             var pnlTools = new FlowLayoutPanel { Dock = DockStyle.Right, AutoSize = true, FlowDirection = FlowDirection.LeftToRight, WrapContents = false };
+            var btnImportXls = new Button { Text = "Nhập Excel (.xlsx)", Size = new Size(145, 34), Margin = new Padding(0, 0, 8, 0), BackColor = UiTheme.GoldButton, ForeColor = Color.White, FlatStyle = FlatStyle.Flat, Font = new Font("Segoe UI", 9F, FontStyle.Bold), Cursor = Cursors.Hand };
+            btnImportXls.FlatAppearance.BorderSize = 0;
+            btnImportXls.Click += (_, _) => ImportExcelReport();
             var btnXls = new Button { Text = "Xuất Excel (.xlsx)", Size = new Size(145, 34), Margin = new Padding(0, 0, 8, 0), BackColor = UiTheme.EmeraldPrimary, ForeColor = Color.White, FlatStyle = FlatStyle.Flat, Font = new Font("Segoe UI", 9F, FontStyle.Bold), Cursor = Cursors.Hand };
             btnXls.FlatAppearance.BorderSize = 0;
             btnXls.Click += (_, _) => ExportCurrentTab(isPdf: false);
             var btnPdf = new Button { Text = "Xuất PDF", Size = new Size(115, 34), BackColor = Color.FromArgb(185, 28, 28), ForeColor = Color.White, FlatStyle = FlatStyle.Flat, Font = new Font("Segoe UI", 9F, FontStyle.Bold), Cursor = Cursors.Hand };
             btnPdf.FlatAppearance.BorderSize = 0;
             btnPdf.Click += (_, _) => ExportCurrentTab(isPdf: true);
-            pnlTools.Controls.AddRange(new Control[] { btnXls, btnPdf });
+            pnlTools.Controls.AddRange(new Control[] { btnImportXls, btnXls, btnPdf });
             pnlTop.Controls.AddRange(new Control[] { lblTitle, pnlTools });
 
             tabMain = new TabControl { Dock = DockStyle.Fill };
@@ -198,6 +208,14 @@ namespace HotelManagement.GUI.Forms.QuanLy
 
         private (string Title, string Subtitle, string FileBase, DataGridView Grid) GetCurrentExportInfo()
         {
+            if (tabImport != null && dgvImport != null && tabMain.SelectedTab == tabImport)
+            {
+                string impTitle = string.IsNullOrWhiteSpace(lblImportTitle?.Text) ? "DỮ LIỆU EXCEL ĐÃ NHẬP" : lblImportTitle.Text;
+                string impSub = lblImportSub?.Text ?? _importedFileName;
+                string baseName = Path.GetFileNameWithoutExtension(_importedFileName);
+                if (string.IsNullOrWhiteSpace(baseName)) baseName = "Excel_Imported";
+                return (impTitle, impSub, baseName, dgvImport);
+            }
             if (tabMain.SelectedTab == tabNV)
                 return ("THỐNG KÊ HÓA ĐƠN THEO NHÂN VIÊN", $"Năm {NamChon(cboNamNV)} (hóa đơn hoàn tất)", $"ThongKe_NhanVien_{NamChon(cboNamNV)}", dgvNV);
             if (tabMain.SelectedTab == tabKH)
@@ -213,6 +231,101 @@ namespace HotelManagement.GUI.Forms.QuanLy
                 _ => "Theo các năm"
             };
             return ("THỐNG KÊ THU - CHI KHÁCH SẠN", sub, "ThongKe_ThuChi", dgvThuChi);
+        }
+
+        private void ImportExcelReport()
+        {
+            using var ofd = new OpenFileDialog
+            {
+                Title = "Chọn file Excel (.xlsx) để nhập / xem dữ liệu",
+                Filter = "Excel Workbook (*.xlsx)|*.xlsx",
+                InitialDirectory = Directory.Exists(ThongKeExportHelper.XlsxFolderPath) ? ThongKeExportHelper.XlsxFolderPath : string.Empty
+            };
+            if (ofd.ShowDialog(this) != DialogResult.OK) return;
+
+            try
+            {
+                _importedWorkbook = ExcelXlsxHelper.ReadWorkbook(ofd.FileName);
+                _importedFileName = Path.GetFileName(ofd.FileName);
+                EnsureImportTab();
+
+                cboImportSheet!.SelectedIndexChanged -= CboImportSheet_Changed;
+                cboImportSheet.Items.Clear();
+                foreach (var s in _importedWorkbook.Sheets)
+                    cboImportSheet.Items.Add(s.SheetName);
+                cboImportSheet.Enabled = cboImportSheet.Items.Count > 1;
+                cboImportSheet.SelectedIndexChanged += CboImportSheet_Changed;
+
+                if (cboImportSheet.Items.Count > 0)
+                    cboImportSheet.SelectedIndex = 0;
+
+                RenderImportedSheet();
+                tabMain.SelectedTab = tabImport;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Nhập file Excel thất bại: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void EnsureImportTab()
+        {
+            if (tabImport != null) return;
+
+            tabImport = new TabPage("Excel đã nhập");
+            var pnlHeader = new Panel { Dock = DockStyle.Top, Height = 58, BackColor = Color.White, Padding = new Padding(14, 8, 14, 8) };
+            lblImportTitle = new Label { Location = new Point(14, 8), AutoSize = true, Font = new Font("Segoe UI", 10.5F, FontStyle.Bold), ForeColor = UiTheme.CharcoalDark };
+            lblImportSub = new Label { Location = new Point(14, 32), AutoSize = true, Font = new Font("Segoe UI", 9F, FontStyle.Italic), ForeColor = UiTheme.MutedText };
+
+            var lblSheet = new Label { Text = "Sheet:", Anchor = AnchorStyles.Top | AnchorStyles.Right, Location = new Point(pnlHeader.Width - 220, 18), AutoSize = true };
+            cboImportSheet = new ComboBox { Anchor = AnchorStyles.Top | AnchorStyles.Right, Location = new Point(pnlHeader.Width - 170, 14), Size = new Size(155, 26), DropDownStyle = ComboBoxStyle.DropDownList };
+            pnlHeader.Controls.AddRange(new Control[] { lblImportTitle, lblImportSub, lblSheet, cboImportSheet });
+
+            dgvImport = new DataGridView { Dock = DockStyle.Fill, AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill };
+            DgvHelper.Format(dgvImport);
+            dgvImport.AutoGenerateColumns = true;
+
+            tabImport.Controls.Add(dgvImport);
+            tabImport.Controls.Add(pnlHeader);
+            tabMain.TabPages.Add(tabImport);
+        }
+
+        private void CboImportSheet_Changed(object? sender, EventArgs e) => RenderImportedSheet();
+
+        private void RenderImportedSheet()
+        {
+            if (_importedWorkbook == null || cboImportSheet == null || dgvImport == null) return;
+            int idx = cboImportSheet.SelectedIndex;
+            if (idx < 0 || idx >= _importedWorkbook.Sheets.Count) return;
+
+            var parsed = ExcelXlsxHelper.ParseAsReportTable(_importedWorkbook.Sheets[idx]);
+            lblImportTitle!.Text = string.IsNullOrWhiteSpace(parsed.Title) ? $"Dữ liệu file: {_importedFileName}" : parsed.Title;
+            lblImportSub!.Text = string.IsNullOrWhiteSpace(parsed.Subtitle)
+                ? $"File: {_importedFileName} | Sheet: {_importedWorkbook.Sheets[idx].SheetName} ({parsed.Rows.Count} dòng)"
+                : $"{parsed.Subtitle} | File: {_importedFileName} ({parsed.Rows.Count} dòng)";
+
+            var dt = new DataTable();
+            for (int c = 0; c < parsed.Headers.Count; c++)
+            {
+                string colName = parsed.Headers[c];
+                string uniqueName = colName;
+                int suffix = 2;
+                while (dt.Columns.Contains(uniqueName))
+                    uniqueName = $"{colName} ({suffix++})";
+                dt.Columns.Add(uniqueName, typeof(string));
+            }
+
+            foreach (var row in parsed.Rows)
+            {
+                var dr = dt.NewRow();
+                for (int c = 0; c < dt.Columns.Count; c++)
+                    dr[c] = c < row.Count ? row[c] : string.Empty;
+                dt.Rows.Add(dr);
+            }
+
+            dgvImport.DataSource = null;
+            dgvImport.DataSource = dt;
+            dgvImport.ClearSelection();
         }
 
         private void ExportCurrentTab(bool isPdf)

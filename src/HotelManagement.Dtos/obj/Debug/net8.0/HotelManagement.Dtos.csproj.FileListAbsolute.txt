@@ -9,3 +9,4 @@ d:\VS Code\C#\Hotel_Management\src\HotelManagement.Dtos\obj\Debug\net8.0\HotelMa
 d:\VS Code\C#\Hotel_Management\src\HotelManagement.Dtos\obj\Debug\net8.0\refint\HotelManagement.Dtos.dll
 d:\VS Code\C#\Hotel_Management\src\HotelManagement.Dtos\obj\Debug\net8.0\HotelManagement.Dtos.pdb
 d:\VS Code\C#\Hotel_Management\src\HotelManagement.Dtos\obj\Debug\net8.0\ref\HotelManagement.Dtos.dll
+D:\VS Code\C#\Hotel_Management\src\HotelManagement.Dtos\obj\Debug\net8.0\HotelManagement.Dtos.sourcelink.json

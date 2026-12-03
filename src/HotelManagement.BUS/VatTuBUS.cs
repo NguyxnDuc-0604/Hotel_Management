@@ -53,14 +53,19 @@ namespace HotelManagement.BUS
             return "";
         }
 
+        public string ValidateForAdd(VatTuDto vt)
+        {
+            vt.TenVT = (vt.TenVT ?? "").Trim();
+            vt.DonViTinh = (vt.DonViTinh ?? "").Trim();
+            return Validate(vt);
+        }
+
         public string Add(VatTuDto vt)
         {
             if (AuthSession.ValidateActiveUser(VaiTroConstants.QUAN_LY) is string authErr)
                 return authErr;
 
-            vt.TenVT = vt.TenVT.Trim();
-            vt.DonViTinh = vt.DonViTinh.Trim();
-            string err = Validate(vt);
+            string err = ValidateForAdd(vt);
             if (err != "") return err;
 
             vt.MaVT = _dao.Insert(vt);

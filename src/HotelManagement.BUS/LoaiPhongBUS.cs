@@ -33,14 +33,19 @@ namespace HotelManagement.BUS
             return "";
         }
 
+        public string ValidateForAdd(LoaiPhongDto lp)
+        {
+            lp.TenLoaiPhong = (lp.TenLoaiPhong ?? "").Trim();
+            lp.MoTa = string.IsNullOrWhiteSpace(lp.MoTa) ? null : lp.MoTa.Trim();
+            return Validate(lp);
+        }
+
         public string Add(LoaiPhongDto lp)
         {
             if (AuthSession.ValidateActiveUser(VaiTroConstants.QUAN_LY) is string authErr)
                 return authErr;
 
-            lp.TenLoaiPhong = lp.TenLoaiPhong.Trim();
-            lp.MoTa = string.IsNullOrWhiteSpace(lp.MoTa) ? null : lp.MoTa.Trim();
-            string err = Validate(lp);
+            string err = ValidateForAdd(lp);
             if (err != "") return err;
 
             lp.MaLoaiPhong = _dao.Insert(lp);

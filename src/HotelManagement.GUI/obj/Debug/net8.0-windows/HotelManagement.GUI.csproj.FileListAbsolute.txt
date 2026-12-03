@@ -62,3 +62,4 @@ d:\VS Code\C#\Hotel_Management\src\HotelManagement.GUI\obj\Debug\net8.0-windows\
 d:\VS Code\C#\Hotel_Management\src\HotelManagement.GUI\obj\Debug\net8.0-windows\HotelManagement.GUI.pdb
 d:\VS Code\C#\Hotel_Management\src\HotelManagement.GUI\obj\Debug\net8.0-windows\HotelManagement.GUI.genruntimeconfig.cache
 d:\VS Code\C#\Hotel_Management\src\HotelManagement.GUI\obj\Debug\net8.0-windows\ref\HotelManagement.GUI.dll
+D:\VS Code\C#\Hotel_Management\src\HotelManagement.GUI\obj\Debug\net8.0-windows\HotelManagement.GUI.sourcelink.json

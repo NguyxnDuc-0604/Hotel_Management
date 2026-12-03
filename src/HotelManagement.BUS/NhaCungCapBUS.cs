@@ -34,17 +34,21 @@ namespace HotelManagement.BUS
             return "";
         }
 
+        public string ValidateForAdd(NhaCungCapDto ncc)
+        {
+            ncc.TenNCC = (ncc.TenNCC ?? "").Trim();
+            ncc.SoDienThoai = string.IsNullOrWhiteSpace(ncc.SoDienThoai) ? null : ncc.SoDienThoai.Trim();
+            ncc.Email = string.IsNullOrWhiteSpace(ncc.Email) ? null : ncc.Email.Trim();
+            ncc.DiaChi = string.IsNullOrWhiteSpace(ncc.DiaChi) ? null : ncc.DiaChi.Trim();
+            return Validate(ncc);
+        }
+
         public string Add(NhaCungCapDto ncc)
         {
             if (AuthSession.ValidateActiveUser(VaiTroConstants.QUAN_LY) is string authErr)
                 return authErr;
 
-            ncc.TenNCC = ncc.TenNCC.Trim();
-            ncc.SoDienThoai = string.IsNullOrWhiteSpace(ncc.SoDienThoai) ? null : ncc.SoDienThoai.Trim();
-            ncc.Email = string.IsNullOrWhiteSpace(ncc.Email) ? null : ncc.Email.Trim();
-            ncc.DiaChi = string.IsNullOrWhiteSpace(ncc.DiaChi) ? null : ncc.DiaChi.Trim();
-
-            string err = Validate(ncc);
+            string err = ValidateForAdd(ncc);
             if (err != "") return err;
 
             ncc.MaNCC = _dao.Insert(ncc);

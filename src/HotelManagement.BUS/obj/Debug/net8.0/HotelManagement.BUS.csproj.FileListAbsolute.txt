@@ -15,3 +15,4 @@ d:\VS Code\C#\Hotel_Management\src\HotelManagement.BUS\obj\Debug\net8.0\HotelMan
 d:\VS Code\C#\Hotel_Management\src\HotelManagement.BUS\obj\Debug\net8.0\refint\HotelManagement.BUS.dll
 d:\VS Code\C#\Hotel_Management\src\HotelManagement.BUS\obj\Debug\net8.0\HotelManagement.BUS.pdb
 d:\VS Code\C#\Hotel_Management\src\HotelManagement.BUS\obj\Debug\net8.0\ref\HotelManagement.BUS.dll
+D:\VS Code\C#\Hotel_Management\src\HotelManagement.BUS\obj\Debug\net8.0\HotelManagement.BUS.sourcelink.json

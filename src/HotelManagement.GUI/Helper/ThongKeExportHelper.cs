@@ -1,7 +1,6 @@
 using System.Drawing.Printing;
 using System.Globalization;
 using System.IO.Compression;
-using System.Security;
 using System.Text;
 
 namespace HotelManagement.GUI.Helper;
@@ -55,12 +54,12 @@ internal static class ThongKeExportHelper
         using var fs = new FileStream(filePath, FileMode.Create, FileAccess.Write, FileShare.None);
         using var zip = new ZipArchive(fs, ZipArchiveMode.Create);
 
-        WriteEntry(zip, "[Content_Types].xml", BuildContentTypesXml());
-        WriteEntry(zip, "_rels/.rels", BuildRootRelsXml());
-        WriteEntry(zip, "xl/workbook.xml", BuildWorkbookXml());
-        WriteEntry(zip, "xl/_rels/workbook.xml.rels", BuildWorkbookRelsXml());
-        WriteEntry(zip, "xl/styles.xml", BuildStylesXml());
-        WriteEntry(zip, "xl/worksheets/sheet1.xml", BuildSheetXml(title, subtitle, cols, rows));
+        ExcelXlsxHelper.WriteEntry(zip, "[Content_Types].xml", ExcelXlsxHelper.BuildContentTypesXml());
+        ExcelXlsxHelper.WriteEntry(zip, "_rels/.rels", ExcelXlsxHelper.BuildRootRelsXml());
+        ExcelXlsxHelper.WriteEntry(zip, "xl/workbook.xml", ExcelXlsxHelper.BuildWorkbookXml("ThongKe"));
+        ExcelXlsxHelper.WriteEntry(zip, "xl/_rels/workbook.xml.rels", ExcelXlsxHelper.BuildWorkbookRelsXml());
+        ExcelXlsxHelper.WriteEntry(zip, "xl/styles.xml", ExcelXlsxHelper.BuildStylesXml());
+        ExcelXlsxHelper.WriteEntry(zip, "xl/worksheets/sheet1.xml", BuildSheetXml(title, subtitle, cols, rows));
     }
 
     public static bool ExportToPdf(string filePath, string title, string subtitle, DataGridView grid, out string error)
@@ -101,96 +100,6 @@ internal static class ThongKeExportHelper
         return File.Exists(filePath);
     }
 
-    private static void WriteEntry(ZipArchive zip, string entryName, string content)
-    {
-        var entry = zip.CreateEntry(entryName, CompressionLevel.Optimal);
-        using var writer = new StreamWriter(entry.Open(), new UTF8Encoding(false));
-        writer.Write(content);
-    }
-
-    private static string BuildContentTypesXml() => """
-        <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-        <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
-          <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
-          <Default Extension="xml" ContentType="application/xml"/>
-          <Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>
-          <Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
-          <Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>
-        </Types>
-        """;
-
-    private static string BuildRootRelsXml() => """
-        <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-        <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
-          <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>
-        </Relationships>
-        """;
-
-    private static string BuildWorkbookXml() => """
-        <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-        <workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"
-                  xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
-          <sheets>
-            <sheet name="ThongKe" sheetId="1" r:id="rId1"/>
-          </sheets>
-        </workbook>
-        """;
-
-    private static string BuildWorkbookRelsXml() => """
-        <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-        <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
-          <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>
-          <Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
-        </Relationships>
-        """;
-
-    private static string BuildStylesXml() => """
-        <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-        <styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
-          <numFmts count="1">
-            <numFmt numFmtId="164" formatCode="#,##0"/>
-          </numFmts>
-          <fonts count="4">
-            <font><sz val="11"/><name val="Segoe UI"/></font>
-            <font><b/><sz val="14"/><name val="Segoe UI"/></font>
-            <font><i/><sz val="10"/><color rgb="FF555555"/><name val="Segoe UI"/></font>
-            <font><b/><sz val="11"/><name val="Segoe UI"/></font>
-          </fonts>
-          <fills count="4">
-            <fill><patternFill patternType="none"/></fill>
-            <fill><patternFill patternType="gray125"/></fill>
-            <fill><patternFill patternType="solid"><fgColor rgb="FFE0E0E0"/></patternFill></fill>
-            <fill><patternFill patternType="solid"><fgColor rgb="FFD5F5E3"/></patternFill></fill>
-          </fills>
-          <borders count="2">
-            <border><left/><right/><top/><bottom/><diagonal/></border>
-            <border>
-              <left style="thin"><color rgb="FFB0B0B0"/></left>
-              <right style="thin"><color rgb="FFB0B0B0"/></right>
-              <top style="thin"><color rgb="FFB0B0B0"/></top>
-              <bottom style="thin"><color rgb="FFB0B0B0"/></bottom>
-              <diagonal/>
-            </border>
-          </borders>
-          <cellStyleXfs count="1">
-            <xf numFmtId="0" fontId="0" fillId="0" borderId="0"/>
-          </cellStyleXfs>
-          <cellXfs count="8">
-            <xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>
-            <xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/>
-            <xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/>
-            <xf numFmtId="0" fontId="3" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"/>
-            <xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1"/>
-            <xf numFmtId="164" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1"/>
-            <xf numFmtId="0" fontId="3" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"/>
-            <xf numFmtId="164" fontId="3" fillId="3" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1"/>
-          </cellXfs>
-          <cellStyles count="1">
-            <cellStyle name="Normal" xfId="0" builtinId="0"/>
-          </cellStyles>
-        </styleSheet>
-        """;
-
     private static string BuildSheetXml(string title, string subtitle, List<DataGridViewColumn> cols, List<DataGridViewRow> rows)
     {
         var sb = new StringBuilder();
@@ -206,19 +115,19 @@ internal static class ThongKeExportHelper
         sb.AppendLine("  <sheetData>");
 
         int rowIdx = 1;
-        sb.AppendLine($"    <row r=\"{rowIdx}\">{InlineStrCell("A", rowIdx, 1, title)}</row>");
+        sb.AppendLine($"    <row r=\"{rowIdx}\">{ExcelXlsxHelper.InlineStrCell("A", rowIdx, 1, title)}</row>");
         rowIdx++;
 
         if (!string.IsNullOrWhiteSpace(subtitle))
         {
-            sb.AppendLine($"    <row r=\"{rowIdx}\">{InlineStrCell("A", rowIdx, 2, subtitle)}</row>");
+            sb.AppendLine($"    <row r=\"{rowIdx}\">{ExcelXlsxHelper.InlineStrCell("A", rowIdx, 2, subtitle)}</row>");
             rowIdx++;
         }
 
         rowIdx++;
         sb.Append($"    <row r=\"{rowIdx}\">");
         for (int c = 0; c < cols.Count; c++)
-            sb.Append(InlineStrCell(ColLetter(c), rowIdx, 3, cols[c].HeaderText));
+            sb.Append(ExcelXlsxHelper.InlineStrCell(ExcelXlsxHelper.ColLetter(c), rowIdx, 3, cols[c].HeaderText));
         sb.AppendLine("</row>");
         rowIdx++;
 
@@ -228,9 +137,9 @@ internal static class ThongKeExportHelper
             sb.Append($"    <row r=\"{rowIdx}\">");
             for (int c = 0; c < cols.Count; c++)
             {
-                string colRef = ColLetter(c);
+                string colRef = ExcelXlsxHelper.ColLetter(c);
                 object? val = rows[r].Cells[cols[c].Index].Value;
-                if (TryGetNumeric(val, out decimal num))
+                if (ExcelXlsxHelper.TryGetNumeric(val, out decimal num))
                 {
                     int style = isTotal ? 7 : 5;
                     sb.Append($"<c r=\"{colRef}{rowIdx}\" s=\"{style}\"><v>{num.ToString(CultureInfo.InvariantCulture)}</v></c>");
@@ -238,7 +147,7 @@ internal static class ThongKeExportHelper
                 else
                 {
                     int style = isTotal ? 6 : 4;
-                    sb.Append(InlineStrCell(colRef, rowIdx, style, FormatCellText(cols[c], val)));
+                    sb.Append(ExcelXlsxHelper.InlineStrCell(colRef, rowIdx, style, ExcelXlsxHelper.FormatCellText(cols[c], val)));
                 }
             }
             sb.AppendLine("</row>");
@@ -248,46 +157,6 @@ internal static class ThongKeExportHelper
         sb.AppendLine("  </sheetData>");
         sb.AppendLine("</worksheet>");
         return sb.ToString();
-    }
-
-    private static string InlineStrCell(string col, int row, int style, string value)
-    {
-        string escaped = SecurityElement.Escape(value) ?? "";
-        return $"<c r=\"{col}{row}\" t=\"inlineStr\" s=\"{style}\"><is><t>{escaped}</t></is></c>";
-    }
-
-    private static string ColLetter(int index)
-    {
-        var sb = new StringBuilder();
-        while (index >= 0)
-        {
-            sb.Insert(0, (char)('A' + (index % 26)));
-            index = index / 26 - 1;
-        }
-        return sb.ToString();
-    }
-
-    private static bool TryGetNumeric(object? val, out decimal num)
-    {
-        num = 0;
-        if (val == null || val is DBNull) return false;
-        switch (val)
-        {
-            case int i: num = i; return true;
-            case long l: num = l; return true;
-            case decimal d: num = d; return true;
-            case double db: num = (decimal)db; return true;
-            case float f: num = (decimal)f; return true;
-            default: return false;
-        }
-    }
-
-    private static string FormatCellText(DataGridViewColumn col, object? val)
-    {
-        if (val == null || val is DBNull) return "";
-        if (val is IFormattable fmt && !string.IsNullOrEmpty(col.DefaultCellStyle.Format))
-            return fmt.ToString(col.DefaultCellStyle.Format, CultureInfo.CurrentCulture);
-        return val.ToString() ?? "";
     }
 
     private static void DrawPage(PrintPageEventArgs e, string title, string subtitle,
@@ -345,8 +214,8 @@ internal static class ThongKeExportHelper
             for (int c = 0; c < cols.Count; c++)
             {
                 object? val = row.Cells[cols[c].Index].Value;
-                string txt = FormatCellText(cols[c], val);
-                bool isRight = cols[c].DefaultCellStyle.Alignment == DataGridViewContentAlignment.MiddleRight || TryGetNumeric(val, out _);
+                string txt = ExcelXlsxHelper.FormatCellText(cols[c], val);
+                bool isRight = cols[c].DefaultCellStyle.Alignment == DataGridViewContentAlignment.MiddleRight || ExcelXlsxHelper.TryGetNumeric(val, out _);
                 g.DrawString(txt, isTotal ? bold : font, Brushes.Black, new RectangleF(cx[c] + 4, y, cw[c] - 8, rowH), isRight ? right : left);
             }
             y += rowH;

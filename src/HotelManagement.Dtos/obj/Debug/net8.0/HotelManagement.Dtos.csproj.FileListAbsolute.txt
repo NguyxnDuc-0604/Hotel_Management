@@ -1,0 +1,11 @@
+d:\VS Code\C#\Hotel_Management\src\HotelManagement.Dtos\bin\Debug\net8.0\HotelManagement.Dtos.deps.json
+d:\VS Code\C#\Hotel_Management\src\HotelManagement.Dtos\bin\Debug\net8.0\HotelManagement.Dtos.dll
+d:\VS Code\C#\Hotel_Management\src\HotelManagement.Dtos\bin\Debug\net8.0\HotelManagement.Dtos.pdb
+d:\VS Code\C#\Hotel_Management\src\HotelManagement.Dtos\obj\Debug\net8.0\HotelManagement.Dtos.GeneratedMSBuildEditorConfig.editorconfig
+d:\VS Code\C#\Hotel_Management\src\HotelManagement.Dtos\obj\Debug\net8.0\HotelManagement.Dtos.AssemblyInfoInputs.cache
+d:\VS Code\C#\Hotel_Management\src\HotelManagement.Dtos\obj\Debug\net8.0\HotelManagement.Dtos.AssemblyInfo.cs
+d:\VS Code\C#\Hotel_Management\src\HotelManagement.Dtos\obj\Debug\net8.0\HotelManagement.Dtos.csproj.CoreCompileInputs.cache
+d:\VS Code\C#\Hotel_Management\src\HotelManagement.Dtos\obj\Debug\net8.0\HotelManagement.Dtos.dll
+d:\VS Code\C#\Hotel_Management\src\HotelManagement.Dtos\obj\Debug\net8.0\refint\HotelManagement.Dtos.dll
+d:\VS Code\C#\Hotel_Management\src\HotelManagement.Dtos\obj\Debug\net8.0\HotelManagement.Dtos.pdb
+d:\VS Code\C#\Hotel_Management\src\HotelManagement.Dtos\obj\Debug\net8.0\ref\HotelManagement.Dtos.dll

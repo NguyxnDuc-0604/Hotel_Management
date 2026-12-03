@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationHighDpiMode>DpiUnaware</ApplicationHighDpiMode>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\HotelManagement.BUS\HotelManagement.BUS.csproj" />
+    <ProjectReference Include="..\HotelManagement.DAO\HotelManagement.DAO.csproj" />
+    <ProjectReference Include="..\HotelManagement.Dtos\HotelManagement.Dtos.csproj" />
+  </ItemGroup>
+
+</Project>

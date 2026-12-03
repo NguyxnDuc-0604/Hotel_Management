@@ -1,0 +1,17 @@
+d:\VS Code\C#\Hotel_Management\src\HotelManagement.BUS\obj\Debug\net8.0\HotelManagement.BUS.csproj.AssemblyReference.cache
+d:\VS Code\C#\Hotel_Management\src\HotelManagement.BUS\obj\Debug\net8.0\HotelManagement.BUS.GeneratedMSBuildEditorConfig.editorconfig
+d:\VS Code\C#\Hotel_Management\src\HotelManagement.BUS\obj\Debug\net8.0\HotelManagement.BUS.AssemblyInfoInputs.cache
+d:\VS Code\C#\Hotel_Management\src\HotelManagement.BUS\obj\Debug\net8.0\HotelManagement.BUS.AssemblyInfo.cs
+d:\VS Code\C#\Hotel_Management\src\HotelManagement.BUS\obj\Debug\net8.0\HotelManagement.BUS.csproj.CoreCompileInputs.cache
+d:\VS Code\C#\Hotel_Management\src\HotelManagement.BUS\bin\Debug\net8.0\HotelManagement.BUS.deps.json
+d:\VS Code\C#\Hotel_Management\src\HotelManagement.BUS\bin\Debug\net8.0\HotelManagement.BUS.dll
+d:\VS Code\C#\Hotel_Management\src\HotelManagement.BUS\bin\Debug\net8.0\HotelManagement.BUS.pdb
+d:\VS Code\C#\Hotel_Management\src\HotelManagement.BUS\bin\Debug\net8.0\HotelManagement.DAO.dll
+d:\VS Code\C#\Hotel_Management\src\HotelManagement.BUS\bin\Debug\net8.0\HotelManagement.Dtos.dll
+d:\VS Code\C#\Hotel_Management\src\HotelManagement.BUS\bin\Debug\net8.0\HotelManagement.DAO.pdb
+d:\VS Code\C#\Hotel_Management\src\HotelManagement.BUS\bin\Debug\net8.0\HotelManagement.Dtos.pdb
+d:\VS Code\C#\Hotel_Management\src\HotelManagement.BUS\obj\Debug\net8.0\HotelMan.E3A000C2.Up2Date
+d:\VS Code\C#\Hotel_Management\src\HotelManagement.BUS\obj\Debug\net8.0\HotelManagement.BUS.dll
+d:\VS Code\C#\Hotel_Management\src\HotelManagement.BUS\obj\Debug\net8.0\refint\HotelManagement.BUS.dll
+d:\VS Code\C#\Hotel_Management\src\HotelManagement.BUS\obj\Debug\net8.0\HotelManagement.BUS.pdb
+d:\VS Code\C#\Hotel_Management\src\HotelManagement.BUS\obj\Debug\net8.0\ref\HotelManagement.BUS.dll

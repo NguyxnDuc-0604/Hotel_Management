@@ -1,0 +1,19 @@
+<Solution>
+  <Folder Name="/database/">
+    <File Path="database/1_CreateDB.sql" />
+    <File Path="database/2_MockData.sql" />
+  </Folder>
+  <Folder Name="/Solution Items/">
+    <File Path="README.md" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/HotelManagement.BUS/HotelManagement.BUS.csproj" />
+    <Project Path="src/HotelManagement.DAO/HotelManagement.DAO.csproj" />
+    <Project Path="src/HotelManagement.Dtos/HotelManagement.Dtos.csproj" />
+    <Project Path="src/HotelManagement.GUI/HotelManagement.GUI.csproj" />
+  </Folder>
+  <Folder Name="/src/HoaDon/" />
+  <Folder Name="/src/ThongKe/" />
+  <Folder Name="/src/ThongKe/pdf/" />
+  <Folder Name="/src/ThongKe/xlsx/" />
+</Solution>

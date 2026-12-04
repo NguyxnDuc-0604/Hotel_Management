@@ -63,3 +63,8 @@ d:\VS Code\C#\Hotel_Management\src\HotelManagement.GUI\obj\Debug\net8.0-windows\
 d:\VS Code\C#\Hotel_Management\src\HotelManagement.GUI\obj\Debug\net8.0-windows\HotelManagement.GUI.genruntimeconfig.cache
 d:\VS Code\C#\Hotel_Management\src\HotelManagement.GUI\obj\Debug\net8.0-windows\ref\HotelManagement.GUI.dll
 D:\VS Code\C#\Hotel_Management\src\HotelManagement.GUI\obj\Debug\net8.0-windows\HotelManagement.GUI.sourcelink.json
+C:\Users\HP\.gemini\antigravity\brain\d2bd6ee7-dff5-451e-8380-bf0333ac3ef7\scratch\verify_build\HotelManagement.GUI.exe
+C:\Users\HP\.gemini\antigravity\brain\d2bd6ee7-dff5-451e-8380-bf0333ac3ef7\scratch\verify_build\HotelManagement.GUI.deps.json
+C:\Users\HP\.gemini\antigravity\brain\d2bd6ee7-dff5-451e-8380-bf0333ac3ef7\scratch\verify_build\HotelManagement.GUI.runtimeconfig.json
+C:\Users\HP\.gemini\antigravity\brain\d2bd6ee7-dff5-451e-8380-bf0333ac3ef7\scratch\verify_build\HotelManagement.GUI.dll
+C:\Users\HP\.gemini\antigravity\brain\d2bd6ee7-dff5-451e-8380-bf0333ac3ef7\scratch\verify_build\HotelManagement.GUI.pdb

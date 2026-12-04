@@ -33,7 +33,7 @@ namespace HotelManagement.GUI.Forms.QuanLy
             lblCount = new Label { Text = "(0 NCC)", AutoSize = true, Margin = new Padding(0, 4, 0, 0), ForeColor = UiTheme.MutedText };
             pnlTools.Controls.AddRange(new Control[] { txtSearch, lblCount });
             ExcelImportCatalog.AttachImportExportButtons(
-                pnlTools, txtSearch, this, dgv, "NhaCungCap", "DanhSach_NhaCungCap",
+                pnlTools, txtSearch, this, () => dgv, "NhaCungCap", "DanhSach_NhaCungCap",
                 () => ExcelImportCatalog.ForNhaCungCap(_bus),
                 () => ShowData(_bus.Search(txtSearch.Text)));
             pnlTop.Controls.AddRange(new Control[] { lblTitle, pnlTools });

@@ -31,11 +31,8 @@ namespace HotelManagement.BUS
             if (k.HoTen.Length > 150) return "Họ tên tối đa 150 ký tự.";
 
             if (string.IsNullOrWhiteSpace(k.SoDienThoai)) return "Số điện thoại không được để trống.";
-            if (!Regex.IsMatch(k.SoDienThoai, @"^0\d{9}$"))
-                return "Số điện thoại phải gồm 10 chữ số và bắt đầu bằng 0.";
-
-            if (_ds.Any(x => x.MaKH != k.MaKH && x.SoDienThoai == k.SoDienThoai))
-                return "Số điện thoại đã thuộc về khách hàng khác.";
+            if (!Regex.IsMatch(k.SoDienThoai, @"^0\d{9}$")) return "Số điện thoại phải gồm 10 chữ số và bắt đầu bằng 0.";
+            if (_ds.Any(x => x.MaKH != k.MaKH && x.SoDienThoai == k.SoDienThoai)) return "Số điện thoại đã thuộc về khách hàng khác.";
 
             if (!string.IsNullOrWhiteSpace(k.CCCD))
             {

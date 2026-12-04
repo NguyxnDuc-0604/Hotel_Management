@@ -10,3 +10,6 @@ d:\VS Code\C#\Hotel_Management\src\HotelManagement.Dtos\obj\Debug\net8.0\refint\
 d:\VS Code\C#\Hotel_Management\src\HotelManagement.Dtos\obj\Debug\net8.0\HotelManagement.Dtos.pdb
 d:\VS Code\C#\Hotel_Management\src\HotelManagement.Dtos\obj\Debug\net8.0\ref\HotelManagement.Dtos.dll
 D:\VS Code\C#\Hotel_Management\src\HotelManagement.Dtos\obj\Debug\net8.0\HotelManagement.Dtos.sourcelink.json
+C:\Users\HP\.gemini\antigravity\brain\d2bd6ee7-dff5-451e-8380-bf0333ac3ef7\scratch\verify_build\HotelManagement.Dtos.deps.json
+C:\Users\HP\.gemini\antigravity\brain\d2bd6ee7-dff5-451e-8380-bf0333ac3ef7\scratch\verify_build\HotelManagement.Dtos.dll
+C:\Users\HP\.gemini\antigravity\brain\d2bd6ee7-dff5-451e-8380-bf0333ac3ef7\scratch\verify_build\HotelManagement.Dtos.pdb

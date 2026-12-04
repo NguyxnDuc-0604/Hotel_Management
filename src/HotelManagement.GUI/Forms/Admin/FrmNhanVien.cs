@@ -36,7 +36,7 @@ namespace HotelManagement.GUI.Forms.Admin
             lblCount = new Label { Text = "(0 nhân viên)", AutoSize = true, Margin = new Padding(0, 4, 0, 0), ForeColor = UiTheme.MutedText };
             pnlTools.Controls.AddRange(new Control[] { txtSearch, lblCount });
             ExcelImportCatalog.AttachImportExportButtons(
-                pnlTools, txtSearch, this, dgv, "NhanVien", "DanhSach_NhanVien",
+                pnlTools, txtSearch, this, () => dgv, "NhanVien", "DanhSach_NhanVien",
                 () => ExcelImportCatalog.ForNhanVien(_bus),
                 () => ShowData(_bus.Search(txtSearch.Text)));
             pnlTop.Controls.AddRange(new Control[] { lblTitle, pnlTools });

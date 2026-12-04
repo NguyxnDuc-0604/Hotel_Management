@@ -10,7 +10,7 @@ internal static class ExcelImportCatalog
         FlowLayoutPanel pnlTools,
         TextBox txtSearch,
         Form owner,
-        DataGridView grid,
+        Func<DataGridView> getGrid,
         string exportSheetName,
         string exportFilePrefix,
         Func<ExcelImportSpec> createSpec,
@@ -22,13 +22,14 @@ internal static class ExcelImportCatalog
         var btnImport = CreateToolButton("Nhập Excel", UiTheme.GoldButton);
         btnImport.Click += (_, _) =>
         {
+            IWin32Window dialogOwner = owner.FindForm() ?? (IWin32Window)owner;
             using var dlg = new FrmImportExcel(createSpec());
-            if (dlg.ShowDialog(owner) == DialogResult.OK && dlg.ImportedCount > 0)
+            if (dlg.ShowDialog(dialogOwner) == DialogResult.OK && dlg.ImportedCount > 0)
                 onImported();
         };
 
         var btnExport = CreateToolButton("Xuất Excel", UiTheme.EmeraldPrimary);
-        btnExport.Click += (_, _) => ExportGridWithDialog(owner, grid, exportSheetName, exportFilePrefix);
+        btnExport.Click += (_, _) => ExportGridWithDialog(owner, getGrid(), exportSheetName, exportFilePrefix);
 
         pnlTools.Controls.Add(btnImport);
         pnlTools.Controls.Add(btnExport);
@@ -53,9 +54,10 @@ internal static class ExcelImportCatalog
 
     private static void ExportGridWithDialog(Form owner, DataGridView grid, string sheetName, string filePrefix)
     {
+        IWin32Window dialogOwner = owner.FindForm() ?? (IWin32Window)owner;
         if (grid.Rows.Cast<DataGridViewRow>().All(r => r.IsNewRow))
         {
-            MessageBox.Show(owner, "Không có dữ liệu để xuất.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            MessageBox.Show(dialogOwner, "Không có dữ liệu để xuất.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
             return;
         }
 
@@ -65,16 +67,16 @@ internal static class ExcelImportCatalog
             Filter = "Excel Workbook (*.xlsx)|*.xlsx",
             FileName = $"{filePrefix}_{DateTime.Now:yyyyMMdd_HHmmss}.xlsx"
         };
-        if (sfd.ShowDialog(owner) != DialogResult.OK) return;
+        if (sfd.ShowDialog(dialogOwner) != DialogResult.OK) return;
 
         try
         {
             ExcelXlsxHelper.ExportGridToXlsx(sfd.FileName, sheetName, grid);
-            MessageBox.Show(owner, $"Đã xuất Excel (.xlsx) thành công:\n{sfd.FileName}", "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            MessageBox.Show(dialogOwner, $"Đã xuất Excel (.xlsx) thành công:\n{sfd.FileName}", "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
         catch (Exception ex)
         {
-            MessageBox.Show(owner, "Xuất file thất bại: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            MessageBox.Show(dialogOwner, "Xuất file thất bại: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }
 

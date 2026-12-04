@@ -14,3 +14,6 @@ d:\VS Code\C#\Hotel_Management\src\HotelManagement.DAO\obj\Debug\net8.0\refint\H
 d:\VS Code\C#\Hotel_Management\src\HotelManagement.DAO\obj\Debug\net8.0\HotelManagement.DAO.pdb
 d:\VS Code\C#\Hotel_Management\src\HotelManagement.DAO\obj\Debug\net8.0\ref\HotelManagement.DAO.dll
 D:\VS Code\C#\Hotel_Management\src\HotelManagement.DAO\obj\Debug\net8.0\HotelManagement.DAO.sourcelink.json
+C:\Users\HP\.gemini\antigravity\brain\d2bd6ee7-dff5-451e-8380-bf0333ac3ef7\scratch\verify_build\HotelManagement.DAO.deps.json
+C:\Users\HP\.gemini\antigravity\brain\d2bd6ee7-dff5-451e-8380-bf0333ac3ef7\scratch\verify_build\HotelManagement.DAO.dll
+C:\Users\HP\.gemini\antigravity\brain\d2bd6ee7-dff5-451e-8380-bf0333ac3ef7\scratch\verify_build\HotelManagement.DAO.pdb
